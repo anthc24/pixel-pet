@@ -59,14 +59,14 @@ function lay(text: string, x: number, y: number, font: Font, gap = 1): Placed[] 
     const g = font[ch]
     if (!g) { cx += 3; continue }
     out.push({ ch, g, x: cx, y })
-    cx += g[0].length + gap
+    cx += (g[0]?.length ?? 0) + gap
   }
   return out
 }
 
 const endOf = (l: Placed[]) => {
   const last = l[l.length - 1]
-  return last.x + last.g[0].length
+  return last ? last.x + (last.g[0]?.length ?? 0) : 0
 }
 
 const paint = (l: Placed[], c: string, slash?: string) =>
