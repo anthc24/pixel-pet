@@ -86,7 +86,7 @@ function chat(opts: { theme: string; count: number; moods: [string, string][]; u
 save(
   'chat.svg',
   chat({
-    theme: 'ninguno',
+    theme: 'wordmark',
     count: 40,
     user: 'Arregla el test que falla en auth',
     reply: 'Voy a revisar el test y el código que prueba.',
@@ -99,13 +99,38 @@ save(
 save(
   'chat-hola.svg',
   chat({
-    theme: 'ninguno',
+    theme: 'estado',
     count: 60,
     user: '¡hola! ¿bailamos?',
     reply: '¡Hola! Aquí estoy.',
     moods: [['wave', 'Escribiste «hola»'], ['dance', 'Escribiste «baila»'], ['jump', '/pet salta']],
   }),
 )
+
+// The README cover: the pet alone, big, going through every state with its name under it.
+{
+  const order: [string, string][] = [
+    ['wave', 'Saluda'], ['idle', 'Espera'], ['think', 'Piensa'], ['read', 'Lee con lupa'],
+    ['type', 'Teclea en la terminal'], ['write', 'Escribe'], ['ask', 'Pregunta'], ['walk', 'Camina'],
+    ['jump', 'Salta'], ['dance', 'Baila'], ['happy', 'Celebra'], ['sad', 'Triste'],
+    ['error', 'Mareado'], ['sleep', 'Duerme'],
+  ]
+  const CW = 640, CH = 300, per = 2.4, n = order.length
+  const pct = (100 / n).toFixed(3)
+  const anim = (i: number) => ` style="animation:cy ${n * per}s steps(1) infinite;animation-delay:${i * per - n * per}s;opacity:0"`
+  // the scene is 64×23; show x 8..56 so props (lupa, terminal) and the walk fit, 10 px per art pixel
+  const crop = (svg: string) => svg.replace(/viewBox="[^"]*" width="\d+" height="\d+"/, 'viewBox="8 0 48 23" width="480" height="230"')
+  const pets = order.map(([m], i) => `<g${anim(i)}>${img(crop(scene(m)), (CW - 480) / 2, 10, 480, 230)}</g>`).join('')
+  const names = order
+    .map(([, label], i) => `<text x="${CW / 2}" y="${CH - 24}" text-anchor="middle" font-size="20" fill="#E8E6DC" ${FONT}${anim(i)}>${label}</text>`)
+    .join('')
+  save(
+    'portada.svg',
+    `<svg xmlns="http://www.w3.org/2000/svg" width="${CW}" height="${CH}" viewBox="0 0 ${CW} ${CH}">` +
+      `<style>@keyframes cy{0%{opacity:1}${pct}%{opacity:0}100%{opacity:0}}</style>` +
+      `<rect width="${CW}" height="${CH}" rx="18" fill="#262624"/>${pets}${names}</svg>`,
+  )
+}
 
 // The plugin icon: the bonsai in flower, zoomed. scripts/render-icon.ts turns it into the 512×512 PNG.
 writeFileSync(

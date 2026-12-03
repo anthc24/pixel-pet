@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="pixel-pet/.claude-plugin/icon.png" width="112" alt="Icono de Pixel Pet">
+  <img src="docs/portada.svg" width="560" alt="La mascota de Claude recorre todos sus estados: saluda, piensa, lee, teclea en la terminal, escribe, pregunta, camina, salta, baila, celebra y duerme">
 </p>
 
 <h1 align="center">Pixel Pet</h1>
@@ -78,7 +78,7 @@ Algunos estados aparecen cuando los pides, con una palabra en tu mensaje o con `
 | <img src="docs/estados/sleep.svg" width="200"> | Duerme | duerme, sleep | `/pet duerme` |
 
 <p align="center">
-  <img src="docs/chat-hola.svg" width="900" alt="La mascota saluda, baila y salta">
+  <img src="docs/chat-hola.svg" width="900" alt="La mascota saluda, baila y salta, con el tema estado en el centro">
 </p>
 
 ## El bonsái
@@ -97,14 +97,14 @@ Cambia la decoración con `/pet tema <nombre>`. Tu elección se guarda para las 
 
 | Tema | Cómo se ve |
 | --- | --- |
-| `ninguno` (por defecto): solo el bonsái y la mascota | |
-| `habitat`: un paisaje nocturno con estrellas, una nube y un cactus. Sustituye al bonsái | <img src="docs/temas/habitat.svg" width="340"> |
-| `estrella`: una estrella que gira junto a «Claude» | <img src="docs/temas/estrella.svg" width="220"> |
-| `estado`: un logo A\\, el nombre Clawd y lo que está haciendo ahora | <img src="docs/temas/estado.svg" width="240"> |
-| `wordmark`: un logotipo pixelado con un brillo que lo recorre | <img src="docs/temas/wordmark.svg" width="260"> |
+| `wordmark` (por defecto): el logotipo ANTHROPIC pixelado, con un brillo que lo recorre | <img src="docs/temas/wordmark.svg" width="260"> |
 | `escribe`: el mismo logotipo, escrito letra a letra | <img src="docs/temas/escribe.svg" width="260"> |
+| `estrella`: una estrella que gira junto a «Claude» | <img src="docs/temas/estrella.svg" width="220"> |
+| `estado`: el logo A\\, el nombre Clawd y lo que está haciendo ahora | <img src="docs/temas/estado.svg" width="240"> |
+| `habitat`: un paisaje nocturno con estrellas, una nube y un cactus. Sustituye al bonsái | <img src="docs/temas/habitat.svg" width="340"> |
+| `ninguno`: solo el bonsái y la mascota | |
 
-Los temas `estado`, `wordmark` y `escribe` son homenajes de fan a Claude; se activan solo si los eliges.
+El bonsái (izquierda) y la mascota (derecha) están siempre; el tema solo cambia lo que hay en el centro.
 
 ## Comandos
 
