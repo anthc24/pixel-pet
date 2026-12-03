@@ -114,10 +114,12 @@ El bonsái (izquierda) y la mascota (derecha) están siempre; el tema solo cambi
 | `/pet tema <nombre>` | Cambia la decoración del centro. Sin nombre, lista los temas |
 | `/pet bonsai` | Muestra la etapa del bonsái y cuánto falta |
 | `/pet bonsai reiniciar` | Vuelve a plantar el bonsái |
+| `/pet info` | Dice en qué superficie se dibuja (escritorio, VS Code…) y el tamaño que usa. Sirve para diagnosticar |
 
 ## Dónde se ve
 
 - **App de escritorio de Claude (pestaña Code):** sí. Las imágenes de arriba muestran cómo se ve ahí.
+- **VS Code (extensión de Claude Code):** sí. La banda se dibuja más pequeña para caber en el panel lateral. Si en tu panel se ve mal, escribe `/pet info` y abre un issue con lo que responda.
 - **App de Android:** el plugin trae una versión compacta, pero hoy la app de Android no dibuja bandas de plugins (probado en una Galaxy Tab S10).
 - **Terminal (`claude` en la consola):** no se dibuja. Los comandos `/pet` funcionan igual.
 

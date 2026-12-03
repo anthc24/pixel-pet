@@ -12,6 +12,7 @@ const BONSAI_KEY = 'pixel-pet.bonsai'
 const base = atom({ plugin: 'pixel-pet', key: 'base' } as const, 'idle' as Mood)
 const gesture = atom({ plugin: 'pixel-pet', key: 'gesture' } as const, null as Gesture | null)
 const lastActive = atom({ plugin: 'pixel-pet', key: 'lastActive' } as const, 0)
+const layoutA = atom({ plugin: 'pixel-pet', key: 'layout' } as const, '' as string)
 const decoA = atom({ plugin: 'pixel-pet', key: 'deco' } as const, 'wordmark' as Deco)
 
 const DECO_KEY = 'pixel-pet.deco'
@@ -48,6 +49,21 @@ function moodForTool(tool: string): Mood {
   return 'think'
 }
 
+/**
+ * Size of the band for the surface that draws it. The full band is ~660 px wide
+ * (bonsai 224 + center ~215 + pet 224): fine on the desktop app, too wide for the
+ * editor's side panel (it wrapped to two rows) and for phones.
+ */
+export function layoutFor(surface: string, columns: number): { k: number; compact: boolean; name: string } {
+  if (surface === 'mobile') return { k: 0.55, compact: true, name: 'mobile' }
+  if (surface === 'vscode') {
+    // The side panel is narrow and its width varies: shrink the art, and below ~50 cells use the logo-only center.
+    if (columns > 0 && columns < 50) return { k: 0.5, compact: true, name: 'vscode-estrecho' }
+    return { k: 0.7, compact: false, name: 'vscode' }
+  }
+  return { k: 1, compact: false, name: surface }
+}
+
 let nextId = 1
 
 async function play($: EngineInterface, mood: Mood, ms: number) {
@@ -70,7 +86,7 @@ export const register: Register = on => {
   on('session.start', async ($, e, next) => {
     await $.command.register({
       name: 'pet',
-      description: 'Mascota: /pet saluda|camina|salta|baila|duerme… · /pet tema wordmark|escribe|estrella|estado|habitat|ninguno · /pet bonsai',
+      description: 'Mascota: /pet saluda|camina|salta|baila|duerme… · /pet tema wordmark|escribe|estrella|estado|habitat|ninguno · /pet bonsai · /pet info',
     })
     await update($, base, () => 'idle')
     try {
@@ -97,6 +113,9 @@ export const register: Register = on => {
 
   on('command.run', { command: 'pet' }, async ($, e) => {
     const [word = '', arg = ''] = e.args.trim().toLowerCase().split(/\s+/)
+    if (word === 'info') {
+      return { text: `🐾 Pixel Pet · ${(await read($, layoutA)) || 'aún no se ha dibujado (la superficie no muestra la banda)'}` }
+    }
     if (word === 'bonsai' || word === 'bonsái') {
       if (arg === 'reiniciar' || arg === 'reset') {
         await update($, bonsaiA, () => 0)
@@ -187,15 +206,16 @@ export const register: Register = on => {
     const { Box, Svg } = $.ui.resolve(e)
 
     const kind = await read($, decoA)
-    const compact = e.surface === 'mobile'
-    const k = compact ? 0.55 : 1 // phone: ~2px per art pixel instead of 3.5
+    const { k, compact, name } = layoutFor(e.surface, e.viewport?.columns ?? 0)
+    const info = `${name} · viewport ${e.viewport?.columns ?? '?'} celdas · banda ${e.props.bodyColumns ?? '?'} celdas · k=${k}`
+    if ((await read($, layoutA)) !== info) void update($, layoutA, () => info)
     const left = deco(kind, mood, compact)
     const withTree = kind !== 'habitat'
     const count = await read($, bonsaiA)
 
     return (
       <Box flexDirection="column" flexGrow={1}>
-        <Box justifyContent="space-between" alignItems="flex-end" flexGrow={1}>
+        <Box justifyContent="space-between" alignItems="flex-end" flexGrow={1} flexWrap="nowrap">
           {withTree ? <Svg source={bonsai(count)} alt={`Bonsái: ${STAGE_NAMES[stageOf(count)]}`} width={224 * k} height={80 * k} /> : null}
           {left ? <Svg source={left.source} alt="Decoración de la mascota" width={left.width * k} height={80 * k} /> : null}
           <Svg source={scene(mood)} alt={ALT[mood]} width={224 * k} height={80 * k} />
