@@ -12,7 +12,7 @@ const BONSAI_KEY = 'pixel-pet.bonsai'
 const base = atom({ plugin: 'pixel-pet', key: 'base' } as const, 'idle' as Mood)
 const gesture = atom({ plugin: 'pixel-pet', key: 'gesture' } as const, null as Gesture | null)
 const lastActive = atom({ plugin: 'pixel-pet', key: 'lastActive' } as const, 0)
-const decoA = atom({ plugin: 'pixel-pet', key: 'deco' } as const, 'wordmark' as Deco)
+const decoA = atom({ plugin: 'pixel-pet', key: 'deco' } as const, 'ninguno' as Deco)
 
 const DECO_KEY = 'pixel-pet.deco'
 const DECO_NAMES = [...Object.keys(DECOS), 'ninguno'] as Deco[]
@@ -70,7 +70,7 @@ export const register: Register = on => {
   on('session.start', async ($, e, next) => {
     await $.command.register({
       name: 'pet',
-      description: 'Mascota: /pet saluda|camina|salta|baila|duerme… · /pet tema wordmark|estrella|habitat|estado|escribe|ninguno · /pet bonsai',
+      description: 'Mascota: /pet saluda|camina|salta|baila|duerme… · /pet tema ninguno|habitat|estrella|estado|escribe|wordmark · /pet bonsai',
     })
     await update($, base, () => 'idle')
     try {

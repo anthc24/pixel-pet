@@ -1,6 +1,12 @@
 {
   "name": "pixel-pet",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Mascota pixelada que reacciona a lo que hace Claude: lee, teclea, escribe, saluda, baila y cuida un bonsái.",
+  "author": { "name": "anthc24", "url": "https://github.com/anthc24" },
+  "homepage": "https://github.com/anthc24/pixel-pet",
+  "repository": "https://github.com/anthc24/pixel-pet",
+  "license": "MIT",
+  "keywords": ["mascota", "pet", "pixel-art", "animación", "bonsái"],
+  "icon": "./.claude-plugin/icon.png",
   "types": "./types/index.d.ts"
 }

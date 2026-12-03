@@ -1,5 +1,6 @@
 {
   "name": "pixel-pet",
-  "owner": { "name": "anthc24" },
-  "plugins": [{ "name": "pixel-pet", "source": "./pixel-pet" }]
+  "owner": { "name": "anthc24", "url": "https://github.com/anthc24" },
+  "metadata": { "description": "Pixel Pet: la mascota pixelada de Claude que vive encima del chat." },
+  "plugins": [{ "name": "pixel-pet", "source": "./pixel-pet", "description": "Mascota pixelada que reacciona a lo que hace Claude y cuida un bonsái." }]
 }
