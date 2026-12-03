@@ -1,0 +1,6 @@
+{
+  "name": "pixel-pet",
+  "version": "0.1.0",
+  "description": "Mascota pixelada que reacciona a lo que hace Claude: lee, teclea, escribe, saluda, baila y cuida un bonsái.",
+  "types": "./types/index.d.ts"
+}
