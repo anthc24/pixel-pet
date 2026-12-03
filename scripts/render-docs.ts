@@ -86,7 +86,7 @@ function chat(opts: { theme: string; count: number; moods: [string, string][]; u
 save(
   'chat.svg',
   chat({
-    theme: 'wordmark',
+    theme: 'ninguno',
     count: 40,
     user: 'Arregla el test que falla en auth',
     reply: 'Voy a revisar el test y el código que prueba.',
@@ -99,7 +99,7 @@ save(
 save(
   'chat-hola.svg',
   chat({
-    theme: 'estado',
+    theme: 'ninguno',
     count: 60,
     user: '¡hola! ¿bailamos?',
     reply: '¡Hola! Aquí estoy.',
@@ -107,14 +107,14 @@ save(
   }),
 )
 
-// The plugin icon, drawn to a 512×512 PNG by render-icon.html.
+// The plugin icon: the bonsai in flower, zoomed. scripts/render-icon.ts turns it into the 512×512 PNG.
 writeFileSync(
   join(out, 'icon.svg'),
   `<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">` +
     `<rect width="512" height="512" rx="96" fill="#262624"/>` +
-    // the idle pet's 64×23 scene, its body at x 25..38, y 13..22: zoom on the character
-    `<svg x="-752" y="-304" width="2048" height="736" viewBox="0 0 64 23" preserveAspectRatio="xMidYMid meet">` +
-    scene('idle').replace(/^<svg[^>]*>/, '').replace(/<\/svg>$/, '') +
+    // the tree sits at x 7..21, y 6..22 of the 64×23 scene
+    `<svg x="56" y="48" width="400" height="400" viewBox="5.5 5 18 18">` +
+    bonsai(60).replace(/^<svg[^>]*>/, '').replace(/<\/svg>$/, '') +
     `</svg></svg>\n`,
 )
 console.log('ok', MOODS.length, THEMES.length, counts.length, Object.keys(ALT).length, STAGE_NAMES.length)

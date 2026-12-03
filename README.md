@@ -16,6 +16,8 @@
 
 <p align="center"><sub>Así se ve en la app de escritorio de Claude (pestaña Code). La imagen está animada: recorre los estados de una tarea normal.</sub></p>
 
+> **Proyecto no oficial.** Pixel Pet es un plugin hecho por la comunidad. No está creado, respaldado ni mantenido por Anthropic. Claude y Anthropic son marcas de Anthropic.
+
 ## Instalación
 
 En una sesión de Claude Code, escribe:
@@ -25,6 +27,15 @@ En una sesión de Claude Code, escribe:
 ```
 
 Responde `y` para añadir el marketplace y elige el alcance (`user` lo activa en todos tus proyectos). La mascota aparece al abrir una sesión nueva.
+
+Si tu versión de Claude Code no acepta `--marketplace`, hazlo en dos pasos:
+
+```
+/plugin marketplace add anthc24/pixel-pet
+/plugin install pixel-pet@pixel-pet
+```
+
+Para actualizarlo más adelante: `/plugin marketplace update pixel-pet`. Para quitarlo: `/plugin uninstall pixel-pet@pixel-pet`.
 
 ## Cómo funciona
 
@@ -67,7 +78,7 @@ Algunos estados aparecen cuando los pides, con una palabra en tu mensaje o con `
 | <img src="docs/estados/sleep.svg" width="200"> | Duerme | duerme, sleep | `/pet duerme` |
 
 <p align="center">
-  <img src="docs/chat-hola.svg" width="900" alt="La mascota saluda, baila y salta, con el tema estado en el centro">
+  <img src="docs/chat-hola.svg" width="900" alt="La mascota saluda, baila y salta">
 </p>
 
 ## El bonsái
@@ -86,12 +97,14 @@ Cambia la decoración con `/pet tema <nombre>`. Tu elección se guarda para las 
 
 | Tema | Cómo se ve |
 | --- | --- |
-| `wordmark` (por defecto): el logo de Anthropic con un brillo que lo recorre | <img src="docs/temas/wordmark.svg" width="260"> |
-| `escribe`: el logo se escribe letra a letra | <img src="docs/temas/escribe.svg" width="260"> |
-| `estrella`: una estrella que gira junto a «Claude» | <img src="docs/temas/estrella.svg" width="220"> |
-| `estado`: el logo A\\, el nombre Clawd y lo que está haciendo ahora | <img src="docs/temas/estado.svg" width="240"> |
+| `ninguno` (por defecto): solo el bonsái y la mascota | |
 | `habitat`: un paisaje nocturno con estrellas, una nube y un cactus. Sustituye al bonsái | <img src="docs/temas/habitat.svg" width="340"> |
-| `ninguno`: solo el bonsái y la mascota | |
+| `estrella`: una estrella que gira junto a «Claude» | <img src="docs/temas/estrella.svg" width="220"> |
+| `estado`: un logo A\\, el nombre Clawd y lo que está haciendo ahora | <img src="docs/temas/estado.svg" width="240"> |
+| `wordmark`: un logotipo pixelado con un brillo que lo recorre | <img src="docs/temas/wordmark.svg" width="260"> |
+| `escribe`: el mismo logotipo, escrito letra a letra | <img src="docs/temas/escribe.svg" width="260"> |
+
+Los temas `estado`, `wordmark` y `escribe` son homenajes de fan a Claude; se activan solo si los eliges.
 
 ## Comandos
 
@@ -105,7 +118,7 @@ Cambia la decoración con `/pet tema <nombre>`. Tu elección se guarda para las 
 ## Dónde se ve
 
 - **App de escritorio de Claude (pestaña Code):** sí. Las imágenes de arriba muestran cómo se ve ahí.
-- **Apps móviles:** el plugin trae una versión compacta, pero hoy la app móvil no dibuja bandas de plugins.
+- **App de Android:** el plugin trae una versión compacta, pero hoy la app de Android no dibuja bandas de plugins (probado en una Galaxy Tab S10).
 - **Terminal (`claude` en la consola):** no se dibuja. Los comandos `/pet` funcionan igual.
 
 Si usas otros plugins que también dibujan una banda encima del chat, puedes poner la mascota arriba añadiendo esto a tu `~/.claude/settings.json`:
@@ -113,6 +126,8 @@ Si usas otros plugins que también dibujan una banda encima del chat, puedes pon
 ```json
 "prependPlugins": ["pixel-pet@pixel-pet"]
 ```
+
+Este ajuste no tiene efecto en planes Team o Enterprise, donde el orden lo decide la organización.
 
 ## Cómo está hecho
 
@@ -123,7 +138,14 @@ Es un plugin de Claude Code con un módulo de hooks en TypeScript, en [`pixel-pe
 - [`deco.ts`](pixel-pet/hooks/deco.ts) dibuja los temas del centro con fuentes pixeladas propias.
 - [`bonsai.ts`](pixel-pet/hooks/bonsai.ts) dibuja las seis etapas del bonsái.
 
-Las imágenes de este README salen de ese mismo código, así que se ven igual que en la app. No usa la red, claves ni datos externos: el plugin solo guarda en tu equipo el tema elegido y el contador del bonsái.
+Las imágenes de este README salen de ese mismo código, así que se ven igual que en la app. Para regenerarlas (Node 22.6 o superior):
+
+```
+node scripts/render-docs.ts .
+node scripts/render-icon.ts .   # el icono PNG; necesita Playwright con Chromium
+```
+
+El plugin no usa la red, claves ni datos externos: solo guarda en tu equipo el tema elegido y el contador del bonsái.
 
 ## Licencia
 
